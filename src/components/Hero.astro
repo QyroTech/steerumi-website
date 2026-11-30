@@ -15,7 +15,6 @@ const { project } = Astro.props;
         link.url ? (
           <a class="resource-button" href={withBase(link.url)}>
             {link.label}
-            {!link.url.startsWith("#") && <span aria-hidden="true"> ↗</span>}
           </a>
         ) : (
           <span class="resource-button unavailable" aria-disabled="true">

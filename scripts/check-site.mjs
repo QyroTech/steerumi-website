@@ -60,11 +60,13 @@ assert.deepEqual(
   [...hero.querySelectorAll('.resource-button[aria-disabled="true"]')].map(
     (node) => node.textContent.trim(),
   ),
-  ["arXiv", "Code"],
+  ["Code"],
 );
-assert.equal(
-  hero.querySelector("a.resource-button")?.getAttribute("href"),
-  "#citation",
+assert.deepEqual(
+  [...hero.querySelectorAll("a.resource-button")].map((node) =>
+    node.getAttribute("href"),
+  ),
+  ["https://arxiv.org/abs/2611.35507", "#citation"],
 );
 assert.equal(
   hero.querySelectorAll(
@@ -542,9 +544,9 @@ assert.equal(citation.querySelector("h2"), null, "No duplicate BibTeX heading.")
 const code = citation.querySelector("#bibtex-content");
 const bibtex = code?.textContent;
 assert.ok(bibtex, "BibTeX must be displayed.");
-assert.match(bibtex, /^@misc\{xu2026steerumi,/);
+assert.match(bibtex, /^@misc\{xu2026steerumirobotfreehumanintheloopposttraining,/);
 assert.equal(code.closest("pre")?.textContent, bibtex, "No extra code-block indentation.");
-assert.match(bibtex, /title\s*=\s*\{\{SteerUMI\}: Robot-Free Human-in-the-Loop Post-Training on Distributed \{UMI\} Devices\}/);
+assert.match(bibtex, /title\s*=\s*\{SteerUMI: Robot-Free Human-in-the-Loop Post-Training on Distributed UMI Devices\}/);
 assert.match(bibtex, /year\s*=\s*\{2026\}/);
 assert.ok(citation.querySelector("[data-copy-citation]"));
 const citationAuthors = bibtex.match(/author\s*=\s*\{([^}]+)\}/)?.[1];

@@ -165,7 +165,7 @@ export const project: Project = {
   confidential: false,
   authors: [],
   resources: [
-    { label: "arXiv" },
+    { label: "arXiv", url: "https://arxiv.org/abs/2611.35507" },
     { label: "Code" },
     { label: "BibTeX", url: "#citation" },
   ],
@@ -522,12 +522,14 @@ export const project: Project = {
   },
   citation: {
     isDraft: false,
-    bibtex: `@misc{xu2026steerumi,
-  title = {{SteerUMI}: Robot-Free Human-in-the-Loop Post-Training on Distributed {UMI} Devices},
-  author = {Jiafeng Xu and Qi Li and Xinke Chai and Xiurui Guo and Xiaoqi Li and Xuanming Cheng
-            and Xiang Li and Shaowen He and Hongfei Niu and Bingye Chen and Songpeng Zhang
-            and Yifan Yang and Qian Zhu and Ran Cheng and Hao Dong},
-  year = {2026},
+    bibtex: `@misc{xu2026steerumirobotfreehumanintheloopposttraining,
+      title={SteerUMI: Robot-Free Human-in-the-Loop Post-Training on Distributed UMI Devices},
+      author={Jiafeng Xu and Qi Li and Xinke Chai and Xiurui Guo and Xiaoqi Li and Xuanming Cheng and Xiang Li and Shaowen He and Hongfei Niu and Bingye Chen and Songpeng Zhang and Yifan Yang and Qian Zhu and Ran Cheng and Hao Dong},
+      year={2026},
+      eprint={2611.35507},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2611.35507},
 }`,
   },
   footer: {},
