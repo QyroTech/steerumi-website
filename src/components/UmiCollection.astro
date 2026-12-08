@@ -12,6 +12,7 @@ interface Props {
 }
 
 const { collection, dataset, groups } = Astro.props;
+const { parallelScene } = collection;
 const photoGroups = new Map(
   dataset.photoGroups.map(({ id, photos }) => [id, photos]),
 );
@@ -162,6 +163,20 @@ const tasks = groups.flatMap(({ id, label, videos }) => {
           </section>
         ))}
       </div>
+      <section
+        id="multi-operator-collection"
+        class="section-shell collection-media-block umi-parallel-scene"
+        aria-labelledby="multi-operator-collection-title"
+      >
+        <h3 id="multi-operator-collection-title">{parallelScene.title}</h3>
+        <div class="umi-parallel-photos">
+          {parallelScene.photos.map(({ src, alt, width, height }) => (
+            <a class="figure-open" href={withBase(src)} data-lightbox aria-label={`View full-size photo: ${alt}`}>
+              <img src={withBase(src)} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+            </a>
+          ))}
+        </div>
+      </section>
     </section>
   )
 }
@@ -437,9 +452,26 @@ const tasks = groups.flatMap(({ id, label, videos }) => {
   .umi-topic[data-topic="ar"] {
     --umi-topic-accent: light-dark(#127567, #79ded0);
   }
+  .umi-parallel-scene {
+    margin-block-start: clamp(20px, 3vw, 32px);
+  }
+  .umi-parallel-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(8px, 1.2vw, 14px);
+  }
+  .umi-parallel-photos img {
+    width: 100%;
+    aspect-ratio: 2.15;
+    border-radius: inherit;
+    object-fit: cover;
+  }
   @media (width > 720px) {
     .umi-description {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .umi-parallel-photos {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
   @media (width < 964px) {

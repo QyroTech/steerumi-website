@@ -1,5 +1,6 @@
 import type { ImageMetadata } from "astro";
 import collectionOverview from "../assets/steerumi-umi-collection.webp";
+import distributedCollection from "../assets/steerumi-distributed-collection.webp";
 import framework from "../assets/steerumi-framework.png";
 import progress from "../assets/steerumi-task-progress-main.png";
 import comparison from "../assets/steerumi-hg-dagger.png";
@@ -65,6 +66,10 @@ export interface Project {
     title: string;
     figure: ResearchFigure;
     topics: { id: "ood" | "ar"; title: string; text: string }[];
+    parallelScene: {
+      title: string;
+      photos: { src: string; alt: string; width: number; height: number }[];
+    };
   };
   overview: {
     title: string;
@@ -80,8 +85,8 @@ export interface Project {
   };
   workflow: {
     title: string;
-    figure: ResearchFigure;
-    steps: { title: string; text: string }[];
+    distributedCollection: { title: string; figure: ResearchFigure };
+    cloudEdgeWorkflow: { title: string; figure: ResearchFigure };
     videos: VideoGroup[];
   };
   results: {
@@ -166,7 +171,7 @@ export const project: Project = {
   authors: [],
   resources: [
     { label: "arXiv", url: "https://arxiv.org/abs/2611.35507" },
-    { label: "Code" },
+    { label: "Code", url: "https://github.com/QyroTech/steerumi" },
     { label: "BibTeX", url: "#citation" },
   ],
   navigation: [
@@ -199,6 +204,35 @@ export const project: Project = {
         text: "Guide operators to collect policy-aligned demonstrations that address these weak spots.",
       },
     ],
+    parallelScene: {
+      title: "Multi-Operator Data Collection",
+      photos: [
+        {
+          src: "images/collection-scenes/collection-floor.webp",
+          alt: "A wide view of operators collecting UMI demonstrations at rows of workstations.",
+          width: 1320,
+          height: 612,
+        },
+        {
+          src: "images/collection-scenes/side-view.webp",
+          alt: "A side view showing several teams working at nearby collection tables.",
+          width: 1000,
+          height: 464,
+        },
+        {
+          src: "images/collection-scenes/overhead-view.webp",
+          alt: "An overhead view of operators using handheld UMI devices at adjacent tables.",
+          width: 1000,
+          height: 464,
+        },
+        {
+          src: "images/collection-scenes/workstations.webp",
+          alt: "Operators record demonstrations at separate workstations on the collection floor.",
+          width: 1000,
+          height: 464,
+        },
+      ],
+    },
   },
   overview: {
     title: "Human demonstrations, guided by the policy",
@@ -314,29 +348,22 @@ export const project: Project = {
   },
   workflow: {
     title: "From distributed collection to auto-training",
-    figure: {
-      image: framework,
-      alt: "Cloud-edge pipeline with asynchronous batched VLA inference, timestamp-aligned OOD detection, AR-guided collection, data cleaning, 1:1 data mixing, training, and redeployment.",
-      caption: "",
+    distributedCollection: {
+      title: "Distributed Collection",
+      figure: {
+        image: distributedCollection,
+        alt: "A mosaic of operators collecting UMI demonstrations across different workspaces.",
+        caption: "Distributed Collection",
+      },
     },
-    steps: [
-      {
-        title: "Collect in parallel",
-        text: "Operators use multiple handheld UMI devices to gather demonstrations under the current policy.",
+    cloudEdgeWorkflow: {
+      title: "Cloud-Edge workflow",
+      figure: {
+        image: framework,
+        alt: "Cloud-edge pipeline with asynchronous batched VLA inference, timestamp-aligned OOD detection, AR-guided collection, data cleaning, 1:1 data mixing, training, and redeployment.",
+        caption: "Cloud-Edge workflow",
       },
-      {
-        title: "Upload & check",
-        text: "Recordings upload asynchronously. The cloud cleans, annotates, and checks the data.",
-      },
-      {
-        title: "Train at the data quota",
-        text: "Once enough valid data is ready, the cloud starts the next policy update automatically.",
-      },
-      {
-        title: "Redeploy & repeat",
-        text: "The new checkpoint is deployed in the cloud, and the system publishes the next collection task.",
-      },
-    ],
+    },
     videos: [
       {
         id: "online-pipeline",

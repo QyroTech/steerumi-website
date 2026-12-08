@@ -57,16 +57,10 @@ assert.deepEqual(
   ["arXiv", "Code", "BibTeX"],
 );
 assert.deepEqual(
-  [...hero.querySelectorAll('.resource-button[aria-disabled="true"]')].map(
-    (node) => node.textContent.trim(),
-  ),
-  ["Code"],
-);
-assert.deepEqual(
   [...hero.querySelectorAll("a.resource-button")].map((node) =>
     node.getAttribute("href"),
   ),
-  ["https://arxiv.org/abs/2611.35507", "#citation"],
+  ["https://arxiv.org/abs/2611.35507", "https://github.com/QyroTech/steerumi", "#citation"],
 );
 assert.equal(
   hero.querySelectorAll(
@@ -150,25 +144,36 @@ assert.deepEqual(
 );
 assert.ok(document.querySelector("#results #demonstrations"));
 const workflowGallery = workflow.querySelector("#workflow-videos");
-assert.equal(workflowGallery?.previousElementSibling?.classList.contains("section-heading"), true);
-const roundSteps = workflowGallery?.nextElementSibling?.querySelector(".round-steps");
-assert.ok(roundSteps);
-assert.deepEqual(
-  [...roundSteps.querySelectorAll("h4")].map((heading) => heading.textContent),
-  ["Collect in parallel", "Upload & check", "Train at the data quota", "Redeploy & repeat"],
-);
-const stepsSection = roundSteps.closest(".workflow-subsection");
-assert.equal(stepsSection.querySelector("h3")?.textContent, "What happens between rounds");
-const figureSection = stepsSection.nextElementSibling;
-assert.ok(figureSection?.matches(".workflow-subsection"));
-const workflowFigureTitle = figureSection.querySelector("h3");
-assert.equal(workflowFigureTitle.textContent, "Cloud-Edge workflow");
+const workflowMedia = workflowGallery?.parentElement;
+assert.ok(workflowMedia?.classList.contains("workflow-media"));
+assert.ok(workflowMedia.previousElementSibling?.classList.contains("section-heading"));
+assert.equal(workflowMedia.firstElementChild, workflowGallery);
+assert.equal(workflow.querySelector(".round-steps"), null);
+assert.doesNotMatch(workflow.textContent, /What happens between rounds/);
+const distributedCollection = workflowGallery.nextElementSibling;
+assert.ok(distributedCollection?.matches("#distributed-collection.collection-media-block"));
+const workflowFigureTitle = distributedCollection.firstElementChild;
+assert.equal(workflowFigureTitle?.tagName, "H3");
+assert.equal(workflowFigureTitle.textContent.trim(), "Distributed Collection");
 const workflowFigure = workflowFigureTitle.nextElementSibling;
 assert.ok(workflowFigure?.matches("figure.research-figure"));
 assert.equal(workflowFigure.closest("details, [hidden]"), null);
 assert.equal(workflowFigure.querySelector("figcaption"), null);
-assert.equal(workflowFigure.querySelector("[data-lightbox]")?.getAttribute("data-caption"), "");
-assert.equal(workflow.querySelectorAll(".research-figure").length, 1);
+const distributedCollectionLink = workflowFigure.querySelector("[data-lightbox]");
+assert.match(distributedCollectionLink?.getAttribute("href") ?? "", /steerumi-distributed-collection\..+\.webp$/);
+assert.equal(distributedCollectionLink.getAttribute("data-caption"), "Distributed Collection");
+const cloudEdgeWorkflow = distributedCollection.nextElementSibling;
+assert.ok(cloudEdgeWorkflow?.matches("#cloud-edge-workflow.collection-media-block"));
+const cloudEdgeTitle = cloudEdgeWorkflow.firstElementChild;
+assert.equal(cloudEdgeTitle?.tagName, "H3");
+assert.equal(cloudEdgeTitle.textContent.trim(), "Cloud-Edge workflow");
+const cloudEdgeFigure = cloudEdgeTitle.nextElementSibling;
+assert.ok(cloudEdgeFigure?.matches("figure.research-figure"));
+assert.equal(cloudEdgeFigure.closest("details, [hidden]"), null);
+const cloudEdgeLink = cloudEdgeFigure.querySelector("[data-lightbox]");
+assert.match(cloudEdgeLink?.getAttribute("href") ?? "", /steerumi-framework\..+\.png$/);
+assert.equal(cloudEdgeLink.getAttribute("data-caption"), "Cloud-Edge workflow");
+assert.equal(workflow.querySelectorAll(".research-figure").length, 2);
 const tasks = [
   ["fold-clothes", "Folding clothes"],
   ["fold-towels", "Folding towels"],
@@ -234,6 +239,20 @@ assert.deepEqual(
     ["ar", "Guide operators to collect policy-aligned demonstrations that address these weak spots."],
   ],
 );
+const parallelScene = umiDescription.nextElementSibling;
+assert.ok(parallelScene?.matches("#multi-operator-collection.collection-media-block"));
+const parallelSceneTitle = parallelScene.firstElementChild;
+assert.equal(parallelSceneTitle?.tagName, "H3");
+assert.equal(parallelSceneTitle.textContent.trim(), "Multi-Operator Data Collection");
+assert.ok(parallelSceneTitle.nextElementSibling?.matches(".umi-parallel-photos"));
+assert.equal(parallelScene.querySelector("figcaption"), null);
+const parallelPhotos = [...parallelScene.querySelectorAll(".umi-parallel-photos img")];
+assert.equal(parallelPhotos.length, 4);
+assert.equal(new Set(parallelPhotos.map((photo) => photo.getAttribute("src"))).size, 4);
+for (const photo of parallelPhotos) {
+  assert.equal(photo.getAttribute("loading"), "lazy");
+  assert.equal(photo.closest("a[data-lightbox]")?.getAttribute("href"), photo.getAttribute("src"));
+}
 assert.equal(
   document.querySelector("#umi-collection .eyebrow")?.textContent,
   "01 / SteerUMI Collection",

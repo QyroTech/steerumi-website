@@ -499,9 +499,14 @@ html {
 .abstract-text {
   font-size: 1.125rem;
   line-height: 1.85;
+  text-align: justify;
 }
 .research-figure {
   margin-block: 26px;
+}
+.collection-media-block {
+  display: grid;
+  gap: 14px;
 }
 .figure-open {
   display: block;
